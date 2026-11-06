@@ -1,0 +1,193 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SP | Personal AI Assistant</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#050b14;
+color:#e8f5ff;
+font-family:Arial,sans-serif;
+}
+header{
+padding:22px;
+text-align:center;
+border-bottom:1px solid #123c58;
+}
+.logo{
+color:#00d9ff;
+font-size:42px;
+letter-spacing:8px;
+font-weight:bold;
+}
+header p{color:#7da8c4;letter-spacing:3px}
+main{max-width:850px;margin:auto;padding:20px}
+.status{text-align:center;color:#00e5ff;margin:25px 0}
+.circle{
+width:145px;height:145px;
+border:2px solid #00d9ff;
+border-radius:50%;
+margin:25px auto;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 0 30px #007caa;
+font-size:48px;color:#00e5ff;
+}
+.panel{
+background:#0b1929;
+border:1px solid #16415c;
+border-radius:12px;
+padding:18px;margin:15px 0;
+}
+#chat{
+height:260px;overflow:auto;
+padding:10px;color:#d9f3ff;
+}
+input{
+width:100%;padding:15px;
+border-radius:8px;
+border:1px solid #176080;
+background:#06111d;
+color:white;font-size:16px;
+}
+button{
+padding:13px 18px;margin:8px 5px 0 0;
+background:#007eaa;border:0;
+color:white;border-radius:7px;
+font-weight:bold;
+}
+button:hover{background:#00a9d9}
+small{color:#82a9c1}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">SP</div>
+<p>PERSONAL INTELLIGENCE SYSTEM</p>
+</header>
+
+<main>
+
+<div class="status" id="status">
+● SYSTEM ONLINE
+</div>
+
+<div class="circle">SP</div>
+
+<div class="panel">
+<h3>Good day, Sir.</h3>
+<p>I am SP, your personal AI assistant.</p>
+<small>Business Strategy | Analysis | Productivity</small>
+</div>
+
+<div class="panel">
+<h3>Communication Centre</h3>
+
+<div id="chat">
+<p><b>SP:</b> At your service, Sir. How may I assist you?</p>
+</div>
+
+<input id="message" placeholder="Type your command, Sir...">
+
+<button onclick="sendMessage()">SEND</button>
+<button onclick="startVoice()">🎙 SPEAK</button>
+<button onclick="speakLast()">🔊 VOICE</button>
+</div>
+
+<div class="panel">
+<h3>Business Command Centre</h3>
+
+<button onclick="ask('Help me find a profitable business idea.')">Business Ideas</button>
+
+<button onclick="ask('Analyse my business idea.')">Business Analysis</button>
+
+<button onclick="ask('Create a business plan for me.')">Business Plan</button>
+
+<button onclick="ask('Help me calculate business costs and profit.')">Profit & Costs</button>
+</div>
+
+<div class="panel">
+<h3>System Information</h3>
+<p>Assistant: SP</p>
+<p>Mode: Personal Assistant</p>
+<p>Interface: Online</p>
+<p>AI connection: Not yet configured</p>
+</div>
+
+</main>
+
+<script>
+let lastReply="";
+
+function addMessage(who,text){
+const chat=document.getElementById("chat");
+const p=document.createElement("p");
+const b=document.createElement("b");
+b.textContent=who+": ";
+p.appendChild(b);
+p.appendChild(document.createTextNode(text));
+chat.appendChild(p);
+chat.scrollTop=chat.scrollHeight;
+}
+
+function sendMessage(){
+const input=document.getElementById("message");
+const msg=input.value.trim();
+if(!msg)return;
+input.value="";
+addMessage("Sir",msg);
+reply(msg);
+}
+
+function ask(msg){
+addMessage("Sir",msg);
+reply(msg);
+}
+
+function reply(msg){
+const answer="Certainly, Sir. I can help you plan and analyse this. My AI connection has not yet been configured. This is the first interface version.";
+lastReply=answer;
+setTimeout(()=>addMessage("SP",answer),500);
+}
+
+function speakLast(){
+if(!lastReply)return;
+const speech=new SpeechSynthesisUtterance(lastReply);
+speech.lang="en-GB";
+speech.rate=0.9;
+speechSynthesis.speak(speech);
+}
+
+function startVoice(){
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Recognition){
+alert("Voice recognition is not supported in this browser.");
+return;
+}
+const recognition=new Recognition();
+recognition.lang="en-GB";
+recognition.onstart=()=>document.getElementById("status").textContent="● LISTENING";
+recognition.onresult=(e)=>{
+document.getElementById("message").value=e.results[0][0].transcript;
+sendMessage();
+};
+recognition.onend=()=>document.getElementById("status").textContent="● SYSTEM ONLINE";
+recognition.start();
+}
+
+document.getElementById("message").addEventListener("keydown",e=>{
+if(e.key==="Enter")sendMessage();
+});
+</script>
+
+</body>
+</html>
