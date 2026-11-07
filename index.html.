@@ -5,189 +5,149 @@ HTML
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SP | Personal AI Assistant</title>
-
+<title>SP - AI Business Assistant</title>
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-background:#050b14;
-color:#e8f5ff;
-font-family:Arial,sans-serif;
+ margin:0;background:#050b14;color:#e5f5ff;
+ font-family:Arial,sans-serif;
 }
 header{
-padding:22px;
-text-align:center;
-border-bottom:1px solid #123c58;
+ padding:22px;text-align:center;
+ background:#091727;border-bottom:1px solid #087da8;
 }
-.logo{
-color:#00d9ff;
-font-size:42px;
-letter-spacing:8px;
-font-weight:bold;
-}
-header p{color:#7da8c4;letter-spacing:3px}
-main{max-width:850px;margin:auto;padding:20px}
-.status{text-align:center;color:#00e5ff;margin:25px 0}
+.logo{font-size:42px;color:#00d9ff;
+ letter-spacing:8px;font-weight:bold}
+header p{color:#83abc5;letter-spacing:3px;font-size:11px}
+main{max-width:850px;margin:auto;padding:16px}
+.status{text-align:center;color:#00e5ff;margin:18px}
 .circle{
-width:145px;height:145px;
-border:2px solid #00d9ff;
-border-radius:50%;
-margin:25px auto;
-display:flex;
-align-items:center;
-justify-content:center;
-box-shadow:0 0 30px #007caa;
-font-size:48px;color:#00e5ff;
+ width:115px;height:115px;border:2px solid #00d9ff;
+ border-radius:50%;margin:20px auto;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 25px #007caa;font-size:35px;
+ color:#00e5ff;
 }
 .panel{
-background:#0b1929;
-border:1px solid #16415c;
-border-radius:12px;
-padding:18px;margin:15px 0;
+ background:#0b1929;border:1px solid #16415c;
+ border-radius:12px;padding:17px;margin:14px 0;
 }
-#chat{
-height:260px;overflow:auto;
-padding:10px;color:#d9f3ff;
-}
-input{
-width:100%;padding:15px;
-border-radius:8px;
-border:1px solid #176080;
-background:#06111d;
-color:white;font-size:16px;
+h3{color:#00d9ff}
+input,textarea{
+ width:100%;padding:13px;margin:7px 0;
+ border:1px solid #176080;border-radius:8px;
+ background:#06111d;color:white;font-size:16px;
 }
 button{
-padding:13px 18px;margin:8px 5px 0 0;
-background:#007eaa;border:0;
-color:white;border-radius:7px;
-font-weight:bold;
+ padding:12px 16px;margin:5px 2px;
+ background:#007eaa;border:0;color:white;
+ border-radius:7px;font-weight:bold;
 }
-button:hover{background:#00a9d9}
+button:active{background:#00a9d9}
+#chat{
+ height:230px;overflow:auto;padding:10px;
+ background:#06111d;border-radius:8px;
+ line-height:1.5;
+}
+.result{color:#00e5ff;white-space:pre-wrap}
 small{color:#82a9c1}
 </style>
 </head>
-
 <body>
-
 <header>
 <div class="logo">SP</div>
 <p>PERSONAL INTELLIGENCE SYSTEM</p>
 </header>
 
 <main>
-
-<div class="status" id="status">
-● SYSTEM ONLINE
-</div>
-
+<div class="status">● SYSTEM ONLINE</div>
 <div class="circle">SP</div>
 
 <div class="panel">
-<h3>Good day, Sir.</h3>
-<p>I am SP, your personal AI assistant.</p>
-<small>Business Strategy | Analysis | Productivity</small>
+<h3>PERSONAL ASSISTANT</h3>
+<p>Good day, Sir. I am SP, your personal business intelligence assistant.</p>
+<small>Ready to assist with strategy, planning and analysis.</small>
 </div>
 
 <div class="panel">
-<h3>Communication Centre</h3>
-
+<h3>AI COMMUNICATION</h3>
 <div id="chat">
-<p><b>SP:</b> At your service, Sir. How may I assist you?</p>
+<p><b>SP:</b> Greetings, Sir. How may I assist you today?</p>
 </div>
-
-<input id="message" placeholder="Type your command, Sir...">
-
+<textarea id="message" rows="3" placeholder="Ask SP anything..."></textarea>
 <button onclick="sendMessage()">SEND</button>
-<button onclick="startVoice()">🎙 SPEAK</button>
-<button onclick="speakLast()">🔊 VOICE</button>
+<button onclick="listen()">🎙 SPEAK</button>
 </div>
 
 <div class="panel">
-<h3>Business Command Centre</h3>
-
-<button onclick="ask('Help me find a profitable business idea.')">Business Ideas</button>
-
-<button onclick="ask('Analyse my business idea.')">Business Analysis</button>
-
-<button onclick="ask('Create a business plan for me.')">Business Plan</button>
-
-<button onclick="ask('Help me calculate business costs and profit.')">Profit & Costs</button>
+<h3>BUSINESS ANALYSIS</h3>
+<input id="investment" type="number" placeholder="Initial investment (₹)">
+<input id="sales" type="number" placeholder="Expected sales (₹)">
+<input id="cost" type="number" placeholder="Total expenses (₹)">
+<button onclick="calculate()">ANALYSE BUSINESS</button>
+<div id="analysis" class="result"></div>
 </div>
 
 <div class="panel">
-<h3>System Information</h3>
-<p>Assistant: SP</p>
+<h3>SP SYSTEM</h3>
+<p>Version: 1.0</p>
 <p>Mode: Personal Assistant</p>
-<p>Interface: Online</p>
-<p>AI connection: Not yet configured</p>
+<p>Status: Interface operational</p>
+<small>AI engine connection will be added in the next development stage.</small>
 </div>
-
 </main>
 
 <script>
-let lastReply="";
-
-function addMessage(who,text){
-const chat=document.getElementById("chat");
-const p=document.createElement("p");
-const b=document.createElement("b");
-b.textContent=who+": ";
-p.appendChild(b);
-p.appendChild(document.createTextNode(text));
-chat.appendChild(p);
-chat.scrollTop=chat.scrollHeight;
-}
-
 function sendMessage(){
-const input=document.getElementById("message");
-const msg=input.value.trim();
-if(!msg)return;
-input.value="";
-addMessage("Sir",msg);
-reply(msg);
+ let box=document.getElementById("message");
+ let chat=document.getElementById("chat");
+ let msg=box.value.trim();
+ if(!msg)return;
+ chat.innerHTML+="<p><b>Sir:</b> "+escapeText(msg)+"</p>";
+ let reply="I am ready to assist, Sir. My full AI intelligence engine is not connected yet. This is the first version of my interface.";
+ chat.innerHTML+="<p><b>SP:</b> "+reply+"</p>";
+ box.value="";
+ chat.scrollTop=chat.scrollHeight;
 }
-
-function ask(msg){
-addMessage("Sir",msg);
-reply(msg);
+function escapeText(s){
+ let d=document.createElement("div");
+ d.textContent=s;
+ return d.innerHTML;
 }
-
-function reply(msg){
-const answer="Certainly, Sir. I can help you plan and analyse this. My AI connection has not yet been configured. This is the first interface version.";
-lastReply=answer;
-setTimeout(()=>addMessage("SP",answer),500);
+function calculate(){
+ let investment=Number(document.getElementById("investment").value);
+ let sales=Number(document.getElementById("sales").value);
+ let cost=Number(document.getElementById("cost").value);
+ let output=document.getElementById("analysis");
+ if(!investment||!sales){
+ output.textContent="Please enter your investment and expected sales.";
+ return;
+ }
+ let profit=sales-cost;
+ let margin=sales>0?(profit/sales)*100:0;
+ output.textContent=
+ "BUSINESS REPORT\n"+
+ "Investment: ₹"+investment.toLocaleString("en-IN")+
+ "\nExpected sales: ₹"+sales.toLocaleString("en-IN")+
+ "\nExpenses: ₹"+cost.toLocaleString("en-IN")+
+ "\nEstimated profit: ₹"+profit.toLocaleString("en-IN")+
+ "\nProfit margin: "+margin.toFixed(2)+"%"+
+ "\n\nThis is a basic estimate, not a guarantee.";
 }
-
-function speakLast(){
-if(!lastReply)return;
-const speech=new SpeechSynthesisUtterance(lastReply);
-speech.lang="en-GB";
-speech.rate=0.9;
-speechSynthesis.speak(speech);
+function listen(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){
+ alert("Voice recognition is not supported in this browser.");
+ return;
+ }
+ let recognition=new Speech();
+ recognition.lang="en-IN";
+ recognition.onresult=function(e){
+ document.getElementById("message").value=
+ e.results[0][0].transcript;
+ };
+ recognition.start();
 }
-
-function startVoice(){
-const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!Recognition){
-alert("Voice recognition is not supported in this browser.");
-return;
-}
-const recognition=new Recognition();
-recognition.lang="en-GB";
-recognition.onstart=()=>document.getElementById("status").textContent="● LISTENING";
-recognition.onresult=(e)=>{
-document.getElementById("message").value=e.results[0][0].transcript;
-sendMessage();
-};
-recognition.onend=()=>document.getElementById("status").textContent="● SYSTEM ONLINE";
-recognition.start();
-}
-
-document.getElementById("message").addEventListener("keydown",e=>{
-if(e.key==="Enter")sendMessage();
-});
 </script>
-
 </body>
 </html>
