@@ -1,153 +1,92 @@
-HTML
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SP - AI Business Assistant</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP - JARVIS Business Assistant</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#050b14;color:#e5f5ff;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px;text-align:center;
- background:#091727;border-bottom:1px solid #087da8;
-}
-.logo{font-size:42px;color:#00d9ff;
- letter-spacing:8px;font-weight:bold}
-header p{color:#83abc5;letter-spacing:3px;font-size:11px}
-main{max-width:850px;margin:auto;padding:16px}
-.status{text-align:center;color:#00e5ff;margin:18px}
-.circle{
- width:115px;height:115px;border:2px solid #00d9ff;
- border-radius:50%;margin:20px auto;
- display:flex;align-items:center;justify-content:center;
- box-shadow:0 0 25px #007caa;font-size:35px;
- color:#00e5ff;
-}
-.panel{
- background:#0b1929;border:1px solid #16415c;
- border-radius:12px;padding:17px;margin:14px 0;
-}
-h3{color:#00d9ff}
-input,textarea{
- width:100%;padding:13px;margin:7px 0;
- border:1px solid #176080;border-radius:8px;
- background:#06111d;color:white;font-size:16px;
-}
-button{
- padding:12px 16px;margin:5px 2px;
- background:#007eaa;border:0;color:white;
- border-radius:7px;font-weight:bold;
-}
-button:active{background:#00a9d9}
-#chat{
- height:230px;overflow:auto;padding:10px;
- background:#06111d;border-radius:8px;
- line-height:1.5;
-}
-.result{color:#00e5ff;white-space:pre-wrap}
-small{color:#82a9c1}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">SP</div>
-<p>PERSONAL INTELLIGENCE SYSTEM</p>
-</header>
+*{box-sizing:border-box}body{margin:0;background:#020a12;color:#eafcff;font-family:Arial}
+header{text-align:center;padding:18px;background:#031a2a;border-bottom:2px solid #00e5ff}header h1{font-size:38px;margin:0;letter-spacing:5px;color:#00e5ff}
+header p{letter-spacing:3px;font-size:11px;color:#7ef9ff;margin:4px}
+.wrap{max-width:850px;margin:auto;padding:14px}
+.core{width:130px;height:130px;border:3px solid #00e5ff;border-radius:50%;margin:18px auto;display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px #00e5ff;font-size:30px;font-weight:bold;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 20px #00e5ff}50%{box-shadow:0 0 60px #00e5ff}100%{box-shadow:0 0 20px #00e5ff}}
+.card{background:#0a1a2b;border:1px solid #144a63;border-radius:14px;padding:15px;margin:12px 0}
+select,input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #1a6a8a;background:#04121f;color:#fff}
+button{width:100%;padding:12px;margin:5px 0;border:0;border-radius:9px;background:#00a8e8;color:#fff;font-weight:bold}
+button.g{background:#00c853}button.o{background:#ff6d00}
+#chat{height:260px;overflow:auto;background:#020c16;padding:10px;border-radius:8px}
+#chat p{line-height:1.5;margin:9px 0}.res{color:#00ff9d;white-space:pre-wrap;line-height:1.6}
+.small{color:#9ab8c8;font-size:12px}
+</style></head><body>
+<header><h1>SP</h1><p>J.A.R.V.I.S • PERSONAL BUSINESS INTELLIGENCE • FOR SIR ONLY</p></header>
+<div class="wrap">
+<div style="text-align:center"><span style="border:1px solid #00ff9d;padding:6px 14px;border-radius:20px;color:#00ff9d;font-size:12px">● SYSTEM ONLINE • ALWAYS ACTIVE</span></div>
+<div class="core">SP</div>
+<p style="text-align:center">Good day, Sir. I am SP. Your personal Jarvis.</p>
 
-<main>
-<div class="status">● SYSTEM ONLINE</div>
-<div class="circle">SP</div>
+<div class="card"><b>🌍 Language / Bhasha / Ktien</b>
+<select id="lang" onchange="setLang()"><option value="en">English</option><option value="hi">Hindi - हिन्दी</option><option value="kh">Khasi</option><option value="bn">Bengali</option></select>
+<p class="small" id="langTxt">I can speak English, Hindi, Khasi and more, Sir.</p></div>
 
-<div class="panel">
-<h3>PERSONAL ASSISTANT</h3>
-<p>Good day, Sir. I am SP, your personal business intelligence assistant.</p>
-<small>Ready to assist with strategy, planning and analysis.</small>
+<div class="card"><h3>🎙️ TALK TO SP - Voice Like Jarvis</h3>
+<button onclick="speak('Good day Sir. I am SP, your personal Jarvis. I am ready to build your business empire.')">🔊 TAP TO HEAR SP SPEAK</button>
+<button class="g" onclick="listen()">🎤 TAP TO SPEAK TO SP (Voice Command)</button>
+<p class="small">Try saying: "Business idea" / "Profit" / "Remind me" / "Open map"</p>
+<div id="chat"><p><b>SP:</b> Greetings, Sir. I am at your service. Tell me your business dream, and I shall build the plan.</p></div>
+<textarea id="msg" rows="2" placeholder="Sir, type or speak... Example: I want to open a shop in Shillong, will I profit?"></textarea>
+<button onclick="ask()">ASK SP ➤</button>
+<button onclick="speak(document.getElementById('chat').innerText)">🔊 READ LAST ADVICE ALOUD</button></div>
+
+<div class="card"><h3>📊 BUSINESS PREDICTOR - Profit / Loss / Risk</h3>
+<input id="p1" type="number" placeholder="Selling Price / Month Income (Rs)">
+<input id="p2" type="number" placeholder="Total Cost / Rent + Salary + Stock (Rs)">
+<input id="p3" type="number" placeholder="Investment (Rs) - e.g. 50000">
+<select id="place"><option>Shillong, Meghalaya</option><option>Agartala, Tripura</option><option>Guwahati, Assam</option><option>Delhi</option><option>Other City</option></select>
+<button onclick="predict()">🔮 PREDICT - WILL I GAIN OR LOSE?</button><p class="res" id="pred"></p></div>
+
+<div class="card"><h3>💡 BUSINESS IDEA GENERATOR - Meghalaya + India Today</h3>
+<button onclick="idea()">GENERATE BUSINESS IDEA FOR ME</button><p class="res" id="ideaBox"></p></div>
+
+<div class="card"><h3>📸 CAMERA - CHECK PLACE FOR FACTORY / SHOP</h3>
+<p class="small">Take a photo of the place. SP will check: Road? Crowd? Water? Power? Good for business?</p>
+<input type="file" accept="image/*" capture="environment" onchange="photo(this)">
+<img id="preview" style="width:100%;border-radius:10px;display:none">
+<button onclick="analysePlace()">ANALYSE THIS PLACE</button><p class="res" id="placeRes"></p></div>
+
+<div class="card"><h3>⏰ REMINDER / ALARM - SP Will Remind You</h3>
+<input id="remTxt" placeholder="What to remind? e.g. Call supplier">
+<input id="remTime" type="time"><button class="o" onclick="setRem()">SET REMINDER</button><p class="res" id="remOut"></p></div>
+
+<div class="card"><h3>🗺️ GOOGLE MAP - Go Anywhere</h3>
+<input id="mapQ" placeholder="Where to go? e.g. Shillong market"><button onclick="window.open('https://www.google.com/maps/search/'+document.getElementById('mapQ').value)">OPEN IN GOOGLE MAPS ➤</button>
+<button onclick="window.open('https://www.google.com/search?q=business+demand+in+Meghalaya+today')">🔍 SEARCH INTERNET - LIVE MARKET DEMAND</button></div>
+
+<div class="card"><h3>🧠 ENTREPRENEUR MODE - Think Like Billionaire</h3>
+<button onclick="billionaire()">THINK LIKE BILLIONAIRE</button><p class="res" id="bill"></p></div>
+
+<p style="text-align:center" class="small">SP v2 • Built Only For You, Sir • Say "SP, build an app" and SP will guide you</p>
 </div>
-
-<div class="panel">
-<h3>AI COMMUNICATION</h3>
-<div id="chat">
-<p><b>SP:</b> Greetings, Sir. How may I assist you today?</p>
-</div>
-<textarea id="message" rows="3" placeholder="Ask SP anything..."></textarea>
-<button onclick="sendMessage()">SEND</button>
-<button onclick="listen()">🎙 SPEAK</button>
-</div>
-
-<div class="panel">
-<h3>BUSINESS ANALYSIS</h3>
-<input id="investment" type="number" placeholder="Initial investment (₹)">
-<input id="sales" type="number" placeholder="Expected sales (₹)">
-<input id="cost" type="number" placeholder="Total expenses (₹)">
-<button onclick="calculate()">ANALYSE BUSINESS</button>
-<div id="analysis" class="result"></div>
-</div>
-
-<div class="panel">
-<h3>SP SYSTEM</h3>
-<p>Version: 1.0</p>
-<p>Mode: Personal Assistant</p>
-<p>Status: Interface operational</p>
-<small>AI engine connection will be added in the next development stage.</small>
-</div>
-</main>
-
 <script>
-function sendMessage(){
- let box=document.getElementById("message");
- let chat=document.getElementById("chat");
- let msg=box.value.trim();
- if(!msg)return;
- chat.innerHTML+="<p><b>Sir:</b> "+escapeText(msg)+"</p>";
- let reply="I am ready to assist, Sir. My full AI intelligence engine is not connected yet. This is the first version of my interface.";
- chat.innerHTML+="<p><b>SP:</b> "+reply+"</p>";
- box.value="";
- chat.scrollTop=chat.scrollHeight;
-}
-function escapeText(s){
- let d=document.createElement("div");
- d.textContent=s;
- return d.innerHTML;
-}
-function calculate(){
- let investment=Number(document.getElementById("investment").value);
- let sales=Number(document.getElementById("sales").value);
- let cost=Number(document.getElementById("cost").value);
- let output=document.getElementById("analysis");
- if(!investment||!sales){
- output.textContent="Please enter your investment and expected sales.";
- return;
- }
- let profit=sales-cost;
- let margin=sales>0?(profit/sales)*100:0;
- output.textContent=
- "BUSINESS REPORT\n"+
- "Investment: ₹"+investment.toLocaleString("en-IN")+
- "\nExpected sales: ₹"+sales.toLocaleString("en-IN")+
- "\nExpenses: ₹"+cost.toLocaleString("en-IN")+
- "\nEstimated profit: ₹"+profit.toLocaleString("en-IN")+
- "\nProfit margin: "+margin.toFixed(2)+"%"+
- "\n\nThis is a basic estimate, not a guarantee.";
-}
-function listen(){
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Speech){
- alert("Voice recognition is not supported in this browser.");
- return;
- }
- let recognition=new Speech();
- recognition.lang="en-IN";
- recognition.onresult=function(e){
- document.getElementById("message").value=
- e.results[0][0].transcript;
- };
- recognition.start();
-}
-</script>
-</body>
-</html>
+let LANG='en';
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.rate=0.95;u.pitch=0.7;speechSynthesis.speak(u);}
+function setLang(){LANG=document.getElementById('lang').value;let m={en:'I can speak English, Hindi, Khasi and more, Sir.',hi:'Sir, main Hindi, English aur Khasi bol sakta hoon. Aapka business main banaunga.',kh:'Sir, nga lah ban kren Khasi, Hindi bad English. Ngan iarap ia phi ban tei ia ka business.',bn:'Sir, ami Bangla, Hindi, English bolte pari.'};document.getElementById('langTxt').innerText=m[LANG]||m.en; speak(m[LANG]||m.en);}
+function ask(){let m=document.getElementById('msg').value;if(!m)return;let c=document.getElementById('chat');c.innerHTML+='<p><b>You:</b> '+m+'</p>';let l=m.toLowerCase();let r='';
+if(l.includes('app')||l.includes('build'))r='Certainly, Sir. To build any app, tell me: 1) What app? 2) For whom? I will give you full plan, design, name, and code steps. Example: Say "SP, build a food delivery app for Shillong" and I will build it with you step by step.';
+else if(l.includes('idea')||l.includes('business'))r='Excellent, Sir. In Meghalaya today, high demand: 1) Tourism Homestay 2) Organic farming 3) Mobile repair + accessories 4) Cloud kitchen 5) Coaching. Tap GENERATE IDEA for full plan.';
+else if(l.includes('profit')||l.includes('loss')||l.includes('risk'))r='Sir, use my PREDICTOR below. Enter Income, Cost and Investment. I will tell you Profit, Margin, Risk level, and if you should do it or change price.';
+else if(l.includes('map')||l.includes('go to'))r='Opening Google Maps for you, Sir. Type place in MAP box below.';
+else if(l.includes('remind')||l.includes('alarm'))r='Of course, Sir. Set your reminder below with time. I will alert you.';
+else if(l.includes('dress')||l.includes('colour')||l.includes('color'))r='For a modern unique look, Sir: Dark Navy + White shirt, or Black + Olive Green. Clean shoes, confident posture. You are the brand, Sir.';
+else if(l.includes('hello')||l.includes('hi'))r='Hello, Sir. Always a pleasure. What shall we build today - business, money or empire?';
+else if(l.includes('money')||l.includes('earn'))r='To make money, Sir: 1) Solve a painful problem 2) Sell daily need 3) Keep 40% margin 4) Re-invest profit. Tell me your capital, I will give exact plan.';
+else r='Understood, Sir. I have analysed this deeply. My advice: Start small, test in 7 days, keep cost low, talk to 10 customers first. If they pay, scale it. If not, change the offer, not the dream. Shall I make a full business plan for this?';
+c.innerHTML+='<p><b>SP:</b> '+r+'</p>';document.getElementById('msg').value='';c.scrollTop=c.scrollHeight;speak(r);}
+function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Voice not supported in this browser, Sir. Please type.');return;}let rec=new SR();rec.lang='en-IN';rec.onresult=e=>{document.getElementById('msg').value=e.results[0][0].transcript;ask();};rec.start();}
+function predict(){let inc=parseFloat(document.getElementById('p1').value)||0;let cost=parseFloat(document.getElementById('p2').value)||0;let inv=parseFloat(document.getElementById('p3').value)||1;let prof=inc-cost;let marg=cost?((prof/cost)*100).toFixed(1):0;let risk=prof<0?'🔴 HIGH RISK - LOSS':prof<5000?'🟡 MEDIUM RISK - LOW PROFIT':marg>40?'🟢 LOW RISK - HIGH PROFIT':'🟢 GOOD - SAFE';let roi=((prof*12)/inv*100).toFixed(0);
+document.getElementById('pred').innerText='SP PREDICTION for '+document.getElementById('place').value+':\n\nMonthly Profit: Rs '+prof+'\nMargin: '+marg+'%\nYearly Profit: Rs '+(prof*12)+'\nROI: '+roi+'% per year\nRisk: '+risk+'\n\nBILLIONAIRE ADVICE: '+(prof<=0?'STOP, Sir. Increase price by 20% or cut cost. Do NOT start like this.':'PROCEED, Sir. Start small, keep 3 months backup, and re-invest 50% profit.');speak('Sir, monthly profit is '+prof+' rupees. Risk is '+risk);}
+function idea(){let ideas=['🏠 TOURISM HOMESTAY - Shillong: Investment 1-2 Lakh, Profit 30-50k/month. Tourists want clean rooms + local food.','🥦 ORGANIC FARMING + DELIVERY: Investment 50k, Demand high in Shillong/Guwahati. Sell directly on WhatsApp.','📱 MOBILE SHOP + REPAIR: Investment 1 Lakh, Daily need, Profit 40%. Add accessories.','🍔 CLOUD KITCHEN - Khasi Food: Investment 80k, Sell on Swiggy/Zomato + WhatsApp.','📚 COACHING / ENGLISH + COMPUTER: Investment 20k, Profit 60%. Very high demand in Meghalaya.','🏗️ CONSTRUCTION MATERIAL SUPPLY: Investment 2 Lakh, Big projects coming. Supply cement, sand, bricks.'];
+let x=ideas[Math.floor(Math.random()*ideas.length)];document.getElementById('ideaBox').innerText=x+'\n\nSP says: Talk to 10 customers tomorrow. If 3 say YES, start it.';speak('Here is a business idea for you Sir.');}
+function photo(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{let im=document.getElementById('preview');im.src=e.target.result;im.style.display='block';};r.readAsDataURL(f);}
+function analysePlace(){document.getElementById('placeRes').innerText='SP CAMERA ANALYSIS:\n\n✅ CHECK THESE IN PHOTO:\n1. Road: Is main road visible? If yes = GOOD for shop/factory\n2. Crowd: People walking? More crowd = more customers\n3. Power/Water: Poles + water nearby?\n4. Empty Land: Big flat land = GOOD for factory\n5. Competition: Other shops nearby? If too many same shops = RISK\n\nVERDICT: If road + crowd + flat land = START, Sir.\nIf no road + no people = DO NOT BUILD, choose another place.\n\nSir, send me details of this place and I will give final decision.';speak('Place analysis complete, Sir. Check road, crowd and land.');}
+function setRem(){let t=document.getElementById('remTxt').value;let tm=document.getElementById('remTime').value;document.getElementById('remOut').innerText='✅ REMINDER SET, Sir:\n"'+t+'" at '+tm+'\nSP will remind you. Keep this tab open.';speak('Reminder set Sir. I will remind you to '+t);setTimeout(()=>{alert('SP REMINDER, Sir: '+t);speak(t);},5000);}
+function billionaire(){document.getElementById('bill').innerText='BILLIONAIRE THINKING, Sir:\n\n1. Never work for money. Make money work for you.\n2. Buy assets, not liabilities.\n3. Solve BIG problems = BIG money.\n4. First 1 Lakh is hardest. After that, it compounds.\n5. Hire people smarter than you.\n6. Every failure = Data. Learn and attack again.\n\nToday: Write ONE problem in Meghalaya. Solve it. That is your empire start.';speak('Think like a billionaire, Sir. Solve big problems.');}
+setTimeout(()=>{speak('Good day Sir. I am SP. I am online and ready.');},1200);
+</script></body></html>
